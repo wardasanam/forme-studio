@@ -1,4 +1,4 @@
-const asset=(file)=>import.meta.env.BASE_URL+'assets/'+file+'.webp';
+const asset=(file)=>import.meta.env.BASE_URL+'assets/'+file+'.webp?v=2';
 export const products=[
 ['01','Heavyweight Tee','Washed charcoal',49,'T-shirts','garment-0','#363534','100% cotton jersey'],
 ['02','Studio Hoodie','Olive',89,'Hoodies','garment-1','#565b43','Heavyweight brushed cotton'],
