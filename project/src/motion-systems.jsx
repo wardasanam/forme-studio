@@ -26,13 +26,14 @@ function OrbitFigure({look,i,count,turn,width,focused,selected,onSelect}){
  const depth=useTransform(phase,p=>Math.cos(p*Math.PI/count));
  const x=useTransform(()=>Math.sin(phase.get()*Math.PI/count)*width.get()*(width.get()<550?.56:.474));
  const y=useTransform(()=>-(1-depth.get())*Math.min(70,width.get()*.11));
- const scale=useTransform(depth,d=>.735+.265*d);
+ // Let prominence follow the moving figure continuously through each handoff.
+ const scale=useTransform(()=>.64+.16*depth.get()+(width.get()<550?.26:.34)*depth.get()**7);
  const zIndex=useTransform(depth,d=>Math.round(d*100)+1);
  const fade=useTransform(depth,d=>Math.min(1,d*3.3));
- const opacity=useTransform(()=> (.5+.5*fade.get())*(.62+.38*depth.get()));
+ const opacity=useTransform(()=> (.5+.5*fade.get())*(.49+.51*depth.get()**4));
  const opposite=useTransform(x,v=>-v);
  const echo=useTransform(fade,f=>(1-f)*.31);
- const filter=useTransform(depth,d=>'blur('+((1-d)**2*2.1)+'px)');
+ const filter=useTransform(depth,d=>'blur('+((1-d**4)*1.45)+'px)');
  const photo=<img src={look.image} draggable="false" alt={look.name+' streetwear outfit'}/>;
  return <>
   <motion.button className={'orbit-model'+(selected?' current':'')} style={{x,y,scale,zIndex,opacity,filter}} data-look={i} aria-label={'View '+look.name} aria-current={selected?'true':undefined} onClick={onSelect}>{photo}</motion.button>
