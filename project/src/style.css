@@ -11,3 +11,35 @@
 .rod{width:max(100%,calc(var(--rail-count)*175px))}.rack-item img{transform:perspective(900px) rotateY(-26deg) translateY(-17px)}.rack-item:hover img{transform:perspective(900px) rotateY(0) translateY(-17px)}.rack-item:nth-child(n+7) img{transform:perspective(900px) rotateY(-26deg) translateY(3px)}.rack-item:nth-child(n+7):hover img{transform:perspective(900px) rotateY(0) translateY(3px)}.thumb img{transform:scale(1.25)}
 @media(max-width:700px){.rod{width:max(100%,calc(var(--rail-count)*145px))}}
 .rack-item img{transform:perspective(900px) rotateY(-26deg) translateY(3px)}.rack-item:hover img{transform:perspective(900px) rotateY(0) translateY(3px)}.rack-item:nth-child(n+7) img{transform:perspective(900px) rotateY(-26deg) translateY(26px)}.rack-item:nth-child(n+7):hover img{transform:perspective(900px) rotateY(0) translateY(26px)}
+
+/* Continuous elliptical lookbook, with actual depth sorting on every frame. */
+.orbit-models{position:relative;display:block;padding:0;isolation:isolate;cursor:grab;touch-action:pan-y;user-select:none}
+.orbit-models:active{cursor:grabbing}
+.orbit-model{position:absolute;display:block;left:50%;bottom:64px;width:clamp(125px,25%,245px);margin-left:calc(-1 * clamp(125px,25%,245px)/2);height:calc(100% - 104px);max-height:530px;transform-origin:50% 94%;background:none;will-change:transform,opacity;cursor:grab}
+.orbit-model img{object-fit:contain;object-position:center bottom;pointer-events:none;position:relative;filter:drop-shadow(3px 4px 3px #312c2520)}
+.orbit-model::before{content:'';position:absolute;bottom:4%;left:18%;right:18%;height:4%;background:#342d2938;filter:blur(8px);border-radius:50%}
+.stage-bottom{z-index:110}.stage-hint{z-index:110;pointer-events:none}
+.focused .orbit-model.current{height:calc(100% - 80px);max-height:570px;width:clamp(150px,33%,295px);margin-left:calc(-1 * clamp(150px,33%,295px)/2)}
+.orbit-model{transition:height .45s,width .45s,margin-left .45s}
+@media(max-width:700px){.orbit-model{bottom:51px;height:calc(100% - 83px);width:clamp(113px,51%,200px);margin-left:calc(-1 * clamp(113px,51%,200px)/2)}.focused .orbit-model.current{height:calc(100% - 62px);width:clamp(135px,62%,245px);margin-left:calc(-1 * clamp(135px,62%,245px)/2)}}
+/* Rail: one continuous rod, tightly angled pieces, expandable slots. */
+.rack-track{display:block;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;min-height:450px;overscroll-behavior-x:contain;padding:0}
+.rail-inner{--closed:clamp(88px,8.5vw,130px);--open:220px;--art-height:340px;display:flex;position:relative;width:max-content;min-width:100%;padding:38px 24px 24px;align-items:flex-start;isolation:isolate}
+.rail-inner .rod{top:68px;left:0;right:0;width:100%;height:2px;z-index:0;background:#403e38}
+.rail-garment{flex:none;position:relative;width:var(--closed);min-width:0;padding:0;text-align:center;transition:width .48s cubic-bezier(.22,.75,.22,1);z-index:1;cursor:pointer}
+.rail-garment.exposed{width:var(--open);z-index:4}
+.rail-art{height:var(--art-height);position:relative;perspective:850px;pointer-events:none}
+.rail-turn{height:100%;width:180px;position:absolute;left:50%;margin-left:-90px;transform-origin:50% 8%;transform:rotateY(-65deg) translateZ(-26px);transition:transform .48s cubic-bezier(.22,.75,.22,1);will-change:transform}
+.rail-garment.exposed .rail-turn{transform:rotateY(0deg) translateZ(42px)}
+.rail-turn img{object-fit:contain;object-position:center top;filter:drop-shadow(4px 8px 8px #2b27221c)}
+.rail-label{display:flex;flex-direction:column;gap:3px;padding:8px 4px;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail-label span:first-child{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rail-label span:last-child{color:var(--muted)}
+.rail-garment.extracted .rail-turn{transform:rotateY(0deg) translateZ(0px)}
+.spot-image img{transition:none}
+.spot-image.zoom img{scale:1.7;transition:scale .45s}
+@media(max-width:700px){.rack-track{min-height:340px}.rail-inner{--closed:86px;--open:157px;--art-height:250px;padding:30px 12px 18px}.rail-inner .rod{top:52px}.rail-turn{width:132px;margin-left:-66px}.rail-label{font-size:10px}}
+/* Register the garment's existing hanger against the rod at every viewport. */
+.rail-turn{top:calc(30px - var(--hanger-top)*100%)}
+.rail-garment[data-garment="10"] .rail-turn{top:30px}
+@media(max-width:700px){.rail-turn{top:calc(22px - var(--hanger-top)*100%)}}
